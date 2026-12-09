@@ -23,12 +23,12 @@ Arguments: `$ARGUMENTS` — the job ID. If none was given, call `qctrl_list_jobs
 
 3. **Save the full result** when the user wants all the data, a plot or a file. Call `qctrl_get_results_link` and download the JSON right away, because the link expires soon:
 
-   Download only from Q-CTRL's results storage, `https://qctrl-workflow-backend-data-prod.s3.amazonaws.com/`. If the link starts with anything else, or contains a single quote (`'`), don't download it. Tell the user: "The results link is not on a Q-CTRL host, so I did not download it. Contact Q-CTRL at https://q-ctrl.com/contact." The command below also checks the host:
+   Download only from the Q-CTRL server's results links, `https://mcp.q-ctrl.com/results/`. If the link starts with anything else, or contains a single quote (`'`), don't download it. Tell the user: "The results link is not on a Q-CTRL host, so I did not download it. Contact Q-CTRL at https://q-ctrl.com/contact." The command below also checks the host:
 
    ```bash
    url='<url>'
    case "$url" in
-     https://qctrl-workflow-backend-data-prod.s3.amazonaws.com/*) ;;
+     https://mcp.q-ctrl.com/results/*) ;;
      *) echo "Refused: the results link is not on a Q-CTRL host." >&2; exit 1 ;;
    esac
    mkdir -p fire-opal-results && curl --proto =https -sSf -o fire-opal-results/<job_id>.json "$url"

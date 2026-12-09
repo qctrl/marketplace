@@ -22,6 +22,8 @@ The plugin runs Fire Opal through the Q-CTRL MCP server. You sign in with your Q
 
 `<circuits>` can be `.qasm` files, a directory of them, or a Python file that defines Qiskit `QuantumCircuit` objects at module level. Claude exports a Python file to QASM with your own Python, so Qiskit must be installed there.
 
+If you give `/fire-opal:validate` no circuits, Claude looks in your working directory for `.qasm` files or a Python file that defines Qiskit circuits. When there is only one choice, Claude can pick a Python file and run it by itself, without asking first. Claude says which file it runs. To control what runs, always name the circuit file.
+
 On IBM backends, the submitting commands except `dynamics` also accept run options: job tags for the IBM dashboard, an existing Runtime session ID, or reduced-approximation compilation. Ask for them in plain language, e.g. "tag these jobs `calibration-oct`".
 
 The plugin also includes a background reference skill covering the whole `fireopal` API: every function, type and run option. Claude uses it when you ask it to write or debug your own Fire Opal code, which runs in your own Python environment.
@@ -53,7 +55,7 @@ Commands that submit jobs (`run`, `expectation`, `iterate`, `qaoa`, `dynamics`, 
 | `authenticate_qctrl_account`, `configure_organization`, credentials helpers | `/fire-opal:setup` | `qctrl_whoami`, `qctrl_add_credential`, `qctrl_list_credentials`, `qctrl_remove_credentials` |
 | `run_options.IbmRunOptions` | Submitting commands except `dynamics` | `run_options` |
 
-Claude saves files to `fire-opal-results/` in your project when you ask for them: exported circuits, sweep results, and full job results (`<job_id>.json`).
+Claude saves files to `fire-opal-results/` in your project: exported circuits and sweep results as it goes, and full job results (`<job_id>.json`) when you ask.
 
 ## Install
 
@@ -86,12 +88,12 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 
 **Runs on your computer.**
 
-- `python3` with your own Qiskit, only when you give a `.py` circuit file. This runs that file, so it runs your code. Claude says which file it runs. `.qasm` files need nothing local.
+- `python3` with your own Qiskit, only for a `.py` circuit file. This runs that file, so it runs your code. Usually you give the file. If you run `/fire-opal:validate` with no circuits, Claude can choose a `.py` file in your working directory and run it by itself. Claude says which file it runs. `.qasm` files need nothing local.
 - `sleep`, in the background, to wait between job status checks.
-- `curl`, only when you ask to save a full result. It downloads the result JSON from a short-lived download link that the Q-CTRL server gives.
+- `curl`, only when you ask to save a full result. It downloads the result JSON from a short-lived download link that the Q-CTRL server gives. Claude downloads only from Q-CTRL's results storage (`https://qctrl-workflow-backend-data-prod.s3.amazonaws.com`) and refuses any other address.
 - Optional numpy or scipy calculations, only when you agree: classical comparisons, and parameter updates in variational loops.
 
-**Writes.** Files go only to `fire-opal-results/` in your project, and only when a command or you ask for them.
+**Writes.** Files go only to `fire-opal-results/` in your project, and only when a command or you ask for them. Some commands save as they go: see "Results are saved on request or can be set to save as you go" in Notes.
 
 **Sign-in and credentials.** You sign in with your Q-CTRL account through the server's OAuth flow in your browser. Hardware credentials are entered on a secure Q-CTRL web page and saved on the server. The plugin never asks for keys or tokens in the chat and stores none on your computer.
 
@@ -112,7 +114,12 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 - **No local setup.** `/fire-opal:setup` installs no Python packages, and there is no `/plugin configure`. You sign in with your Q-CTRL account, and hardware credentials are saved on the server.
 - **IonQ runs QAOA only.** The MCP server supports IonQ for `qaoa`. Use IBM Cloud or Amazon Braket for the other commands.
 - **No default provider, backend or shot count.** Claude asks for the backend, or lists your devices, and suggests 2048 shots.
-- **Results are saved only on request.** There is no automatic `fire-opal-results/<id>.json` for each job and no `jobs.jsonl` log. Ask Claude to save a result, or use `/fire-opal:jobs` to see past jobs.
+- **Results are saved on request or can be set to save as you go.** Some files are saved as you go, without asking:
+  - `/fire-opal:iterate` saves sweep results to `fire-opal-results/sweeps/` as each chunk finishes, and variational-loop history to `fire-opal-results/`, so a failure keeps finished work.
+  - A `.py` circuit file is exported to `fire-opal-results/circuits/`.
+  - `/fire-opal:qaoa` can save the problem to `fire-opal-results/problems/` so you can use it again.
+
+  Full job results and plots are saved only when you ask. There is no automatic `fire-opal-results/<id>.json` for each job and no `jobs.jsonl` log. Use `/fire-opal:jobs` to see past jobs.
 - **`/fire-opal:result` takes no wait time.** It checks the job once. Ask Claude to keep checking if you want it to wait.
 - **Variational loops have no local script.** Claude is the optimizer and calls one tool per step, with at most 500 steps. To run your own optimizer in Python, install the `fire-opal` Python package in your environment and use the `fireopal` package directly.
 
@@ -121,3 +128,12 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 - Claude Code with plugin and MCP OAuth support
 - A Q-CTRL account in an organization with Fire Opal, and credentials for at least one supported hardware provider
 - Optional, only for Qiskit `.py` circuit files: Python 3 with Qiskit
+
+## Support and troubleshooting
+
+- **Not signed in, or a tool call fails with an auth error:** run `/mcp`, select `plugin:fire-opal:qctrl`, and sign in again.
+- **No hardware credential, or a backend is missing:** run `/fire-opal:setup`, then `/fire-opal:devices`.
+- **A circuit is rejected:** run `/fire-opal:validate` to see each problem and the likely fix.
+- **A job is still running:** run `/fire-opal:result <job_id>` again later.
+
+For anything else, contact Q-CTRL at https://q-ctrl.com/contact.

@@ -90,7 +90,7 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 
 - `python3` with your own Qiskit, only for a `.py` circuit file. This runs that file, so it runs your code. Usually you give the file. If you run `/fire-opal:validate` with no circuits, Claude can choose a `.py` file in your working directory and run it by itself. Claude says which file it runs. `.qasm` files need nothing local.
 - `sleep`, in the background, to wait between job status checks.
-- `curl`, only when you ask to save a full result. It downloads the result JSON from a short-lived download link that the Q-CTRL server gives. Claude downloads only from Q-CTRL's results storage (`https://qctrl-workflow-backend-data-prod.s3.amazonaws.com`) and refuses any other address.
+- `curl`, only when you ask to save a full result. It downloads the result JSON from a short-lived download link that the Q-CTRL server gives. Claude downloads only from the Q-CTRL server's results links (`https://mcp.q-ctrl.com/results/`) and refuses any other address.
 - Optional numpy or scipy calculations, only when you agree: classical comparisons, and parameter updates in variational loops.
 
 **Writes.** Files go only to `fire-opal-results/` in your project, and only when a command or you ask for them. Some commands save as they go: see "Results are saved on request or can be set to save as you go" in Notes.

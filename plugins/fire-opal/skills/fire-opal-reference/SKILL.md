@@ -6,7 +6,7 @@ user-invocable: false
 
 # Fire Opal Python API reference
 
-Package: `fire-opal` (Python), used as `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: <https://docs.q-ctrl.com/fire-opal> · API: <https://docs.q-ctrl.com/references/fire-opal/fireopal>
+Package: `fire-opal` (Python), used as `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: [Fire Opal docs](https://docs.q-ctrl.com/fire-opal) · API: [API reference](https://docs.q-ctrl.com/references/fire-opal/fireopal)
 
 To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal through the Q-CTRL MCP server, so the user needs no local package:
 
@@ -23,7 +23,7 @@ To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal 
 
 Use this reference when the user is writing their own code. For the current docs, the `qctrl_search_docs` and `qctrl_get_doc` tools search and read docs.q-ctrl.com.
 
-For full signatures, parameter meanings, return formats and worked examples of every function, read the [API reference](https://docs.q-ctrl.com/references/fire-opal/fireopal) with the `qctrl_get_doc` tool.
+For full signatures, parameter meanings, return formats and worked examples of every function, read the [API reference](https://docs.q-ctrl.com/references/fire-opal/fireopal): call the `qctrl_get_doc` tool with the path `/references/fire-opal/fireopal`.
 
 ## Essentials
 

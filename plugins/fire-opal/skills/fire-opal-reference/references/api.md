@@ -19,14 +19,11 @@ Signatures below were taken from the installed `fire-opal` 12.4.0 package. If th
 
 ## 1. Authentication and credentials
 
-```python
-fo.authenticate_qctrl_account() -> None                            # browser login
-fo.configure_organization(organization_slug: str) -> None          # only if the account has several orgs
+Follow the Fire Opal docs, [How to set up and install Fire Opal](https://docs.q-ctrl.com/fire-opal/discover/start-using/how-to-set-up-and-install-fire-opal), section "Create credentials to use real devices". The `qctrl_search_docs` and `qctrl_get_doc` tools read it.
 
-fo.credentials.make_credentials_for_ibm_cloud(...)   # arguments: token (IBM Cloud key), instance (CRN)
-fo.credentials.make_credentials_for_ionq(...)        # argument: token (IonQ key)
-fo.credentials.make_credentials_for_braket(arn: str)
-```
+- `fo.authenticate_qctrl_account()` signs in to Q-CTRL through the browser.
+- `fo.configure_organization(organization_slug)` picks the organization, only if the account has several.
+- `fo.credentials.make_credentials_for_ibm_cloud`, `make_credentials_for_ionq` and `make_credentials_for_braket` build the provider credentials. The docs give their arguments. The user fills in their own values.
 
 The credential helpers contact Q-CTRL to attach your organization ID, so authenticate first.
 

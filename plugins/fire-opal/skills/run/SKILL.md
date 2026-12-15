@@ -33,4 +33,4 @@ Submitting uses the user's hardware-provider time and Fire Opal usage. Never sub
 
    On `FAILURE` or `REVOKED`, show the errors from `qctrl_get_job`.
 
-Offer to plot the distribution if it would help. For the full data, `/fire-opal:result <job_id>` gives a short-lived download link.
+Offer to plot the distribution if it would help. For the full data, `/fire-opal:result <job_id>` gives a short-lived link.

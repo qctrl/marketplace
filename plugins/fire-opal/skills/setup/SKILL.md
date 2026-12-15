@@ -7,7 +7,7 @@ description: Sign in to the Q-CTRL MCP server, check the user's Q-CTRL organizat
 
 Get the user from zero to a working Fire Opal connection.
 
-The plugin runs Fire Opal through the Q-CTRL MCP server (`qctrl`). Nothing is installed locally, and no API keys are kept on the user's computer.
+The plugin runs Fire Opal through the Q-CTRL MCP server (`qctrl`). The plugin adds no local software, and no API keys are kept on the user's computer.
 
 1. **Sign in.** Call `qctrl_whoami`.
 
@@ -17,7 +17,7 @@ The plugin runs Fire Opal through the Q-CTRL MCP server (`qctrl`). Nothing is in
 2. **Hardware credentials.** Call `qctrl_list_credentials` and list each credential's name, provider and expiry.
 
    - If there are none, or the user wants another provider, call `qctrl_add_credential`. The user enters the credential on a secure Q-CTRL page, not in the chat. Never ask the user to paste a token or key into the chat.
-   - IBM Cloud needs an IBM Cloud API key and the instance CRN (<https://quantum.cloud.ibm.com/instances>).
+   - IBM Cloud needs an IBM Cloud API key and the instance CRN ([IBM Quantum instances](https://quantum.cloud.ibm.com/instances)).
    - Amazon Braket needs an IAM role ARN that trusts Q-CTRL's AWS account.
    - IonQ needs an IonQ API key. Through this server, IonQ runs only the QAOA solver.
    - To replace a credential, call `qctrl_add_credential` and save with the same name. To remove one, confirm the names with the user, then call `qctrl_remove_credentials`. Removing cannot be undone.

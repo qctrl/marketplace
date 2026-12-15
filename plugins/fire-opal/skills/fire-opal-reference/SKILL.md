@@ -6,7 +6,7 @@ user-invocable: false
 
 # Fire Opal Python API reference
 
-Package: `fire-opal` (Python), used as `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: <https://docs.q-ctrl.com/fire-opal> · API: <https://docs.q-ctrl.com/references/fire-opal/fireopal>
+Package: `fire-opal` (Python), used as `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: [Fire Opal docs](https://docs.q-ctrl.com/fire-opal) · API: [API reference](https://docs.q-ctrl.com/references/fire-opal/fireopal)
 
 To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal through the Q-CTRL MCP server, so the user needs no local package:
 
@@ -23,11 +23,11 @@ To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal 
 
 Use this reference when the user is writing their own code. For the current docs, the `qctrl_search_docs` and `qctrl_get_doc` tools search and read docs.q-ctrl.com.
 
-For full signatures, parameter meanings, return formats and worked examples of every function, read [references/api.md](references/api.md).
+For full signatures, parameter meanings, return formats and worked examples of every function, read the [API reference](https://docs.q-ctrl.com/references/fire-opal/fireopal): call the `qctrl_get_doc` tool with the path `/references/fire-opal/fireopal`.
 
 ## Essentials
 
-To sign in and build provider credentials, follow the Fire Opal docs, [How to set up and install Fire Opal](https://docs.q-ctrl.com/fire-opal/discover/start-using/how-to-set-up-and-install-fire-opal). [references/api.md](references/api.md) section 1 names the functions. The user fills in their own values. Never write keys into code. User code runs in the user's own Python environment, with `fire-opal` installed there; this plugin installs nothing and keeps no keys locally.
+To sign in and build provider credentials, follow the setup guide in the [Fire Opal docs](https://docs.q-ctrl.com/fire-opal). The `qctrl_search_docs` tool finds it. The user fills in their own values. Never write keys into code. User code runs in the user's own Python environment, which must have `fire-opal`; this plugin adds no local software and keeps no keys locally.
 
 **Job objects.** Every job function except `validate` returns a `FireOpalJob` immediately. It has:
 

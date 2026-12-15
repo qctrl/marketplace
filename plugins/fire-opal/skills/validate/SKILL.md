@@ -11,7 +11,7 @@ The first argument is the circuit source; an optional second argument is the bac
 1. **Get OpenQASM text.** The MCP tools take each circuit as OpenQASM 2.0 or 3.0 text, under 1 MB each, at most 300 per call.
 
    - `.qasm` files or a directory of them: read them.
-   - A `.py` file: export its module-level `QuantumCircuit` objects with the user's own Python, which must have Qiskit installed. Python is only needed for `.py` files: `.qasm` files need nothing local. If Python or Qiskit is missing, say so and ask the user for `.qasm` files instead.
+   - A `.py` file: export its module-level `QuantumCircuit` objects with the user's own Python, which must have Qiskit. Python is only needed for `.py` files: `.qasm` files need nothing local. If Python or Qiskit is missing, say so and ask the user for `.qasm` files instead.
 
      Write a short Python script for the user's own Python. It loads the file with `runpy.run_path`, finds each module-level `QuantumCircuit`, and saves it as `fire-opal-results/circuits/<name>.qasm` with `qiskit.qasm2.dumps` (or `qiskit.qasm3.dumps` when the circuit has unbound parameters). For each circuit it prints the name, qubit count, parameter names, and whether it has a `measure`.
 

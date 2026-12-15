@@ -57,11 +57,7 @@ plugins/
 
    Use kebab-case for `name` and never change it after release. Raise `version` on every release.
 
-2. Create `plugins/<plugin-name>/README.md`. Use at least 40 words, not counting code blocks. Describe everything the plugin runs, sends, or fetches. Include the install line:
-
-   ```shell
-   /plugin install <plugin-name> --marketplace qctrl/marketplace
-   ```
+2. Create `plugins/<plugin-name>/README.md`. Use at least 40 words, not counting code blocks. Describe everything the plugin runs, sends, or fetches. Do not add install steps or commands: see [CLAUDE.md](CLAUDE.md) for the text the directory refuses.
 
 3. Add the plugin's skills, agents, hooks, or MCP servers to `plugins/<plugin-name>/`.
 
@@ -90,9 +86,10 @@ The [Claude plugin directory](https://claude.com/docs/plugins/submit) accepts ea
 - Has `description`, `version`, `author`, and `license` in `plugin.json`, or a `LICENSE` file in the plugin folder.
 - Has a `README.md` of at least 40 words.
 - Has a square PNG icon at `.claude-plugin/icon.png`, 512 to 2048 px on each side and under 2 MB. The directory uses the icon from the first submission only, so add it before you submit.
-- Pins exact package versions in `npx` or `uvx` commands, for example `npx <package>@1.2.3`.
+- Names no package manager or install command. A plugin that needs a local MCP server needs an appeal: see [CLAUDE.md](CLAUDE.md).
 - Contains no credentials. Use `userConfig` with `"sensitive": true` instead.
 - Keeps every file it runs inside the plugin folder.
+- Has none of the text in [CLAUDE.md](CLAUDE.md) that the directory policy check refuses. Run the search in CLAUDE.md to check it.
 
 Then submit the plugin folder at [claude.ai/directory/manage](https://claude.ai/directory/manage) and select **Validate** to run the full directory checks. See the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) for all rules.
 

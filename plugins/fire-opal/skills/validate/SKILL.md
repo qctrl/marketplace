@@ -6,27 +6,14 @@ argument-hint: "<circuit.qasm|circuits_dir|circuit.py> [backend]"
 
 # Validate circuits with Fire Opal
 
-Arguments: `$ARGUMENTS`. The first argument is the circuit source; an optional second argument is the backend name. If no circuit source was given, look for `.qasm` files or a Python file defining Qiskit circuits in the working directory and ask which to use if it is ambiguous.
+The first argument is the circuit source; an optional second argument is the backend name. If no circuit source was given, look for `.qasm` files or a Python file defining Qiskit circuits in the working directory and ask which to use if it is ambiguous.
 
 1. **Get OpenQASM text.** The MCP tools take each circuit as OpenQASM 2.0 or 3.0 text, under 1 MB each, at most 300 per call.
 
    - `.qasm` files or a directory of them: read them.
-   - A `.py` file: export its module-level `QuantumCircuit` objects with the user's own Python, which must have Qiskit installed. Python is only needed for `.py` files: `.qasm` files need nothing local. If `python3` or Qiskit is missing, say so and ask the user for `.qasm` files instead:
+   - A `.py` file: export its module-level `QuantumCircuit` objects with the user's own Python, which must have Qiskit installed. Python is only needed for `.py` files: `.qasm` files need nothing local. If Python or Qiskit is missing, say so and ask the user for `.qasm` files instead.
 
-     ```bash
-     python3 - path/to/file.py <<'EOF'
-     import pathlib, runpy, sys
-     from qiskit import QuantumCircuit, qasm2, qasm3
-     out = pathlib.Path("fire-opal-results/circuits")
-     out.mkdir(parents=True, exist_ok=True)
-     for name, qc in runpy.run_path(sys.argv[1]).items():
-         if isinstance(qc, QuantumCircuit):
-             text = qasm3.dumps(qc) if qc.parameters else qasm2.dumps(qc)
-             (out / f"{name}.qasm").write_text(text)
-             measured = "measure" in qc.count_ops()
-             print(name, qc.num_qubits, sorted(p.name for p in qc.parameters), "measured" if measured else "NO MEASUREMENTS")
-     EOF
-     ```
+     Write a short Python script for the user's own Python. It loads the file with `runpy.run_path`, finds each module-level `QuantumCircuit`, and saves it as `fire-opal-results/circuits/<name>.qasm` with `qiskit.qasm2.dumps` (or `qiskit.qasm3.dumps` when the circuit has unbound parameters). For each circuit it prints the name, qubit count, parameter names, and whether it has a `measure`.
 
      Running the file runs the user's code, so say which file you run. Warn about any circuit with no measurements: Fire Opal requires at least one.
 

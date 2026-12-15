@@ -7,13 +7,13 @@ disable-model-invocation: true
 
 # Iterative and batch workloads with Fire Opal
 
-Request: `$ARGUMENTS`
+Request: the user's arguments
 
 `qctrl_fire_opal_iterate` and `qctrl_fire_opal_iterate_expectation` behave like execute and estimate expectation, with one difference: Fire Opal keeps a provider session open between calls (on IBM, a Qiskit Runtime session). Repeated submissions then skip most of the queue and preprocessing time. They run on IBM Cloud credentials only.
 
 **The session must be released with `qctrl_fire_opal_stop_iterate` when the work is done**, with the same `backend_name`, `credential_name` and `organization`. Call it when the loop ends, fails, or the user stops it. Every path below makes sure that happens. It is safe to call more than once.
 
-Each step is one MCP call, then `qctrl_get_job` until it finishes, then a results call. Between `qctrl_get_job` checks, wait about 10 seconds, longer each time, with a background `sleep` command. Never call `qctrl_get_job` again straight away. Keep the number of steps small: put many circuits or parameter sets in each step (up to 300 per call), and agree `max_steps` with the user. Pass `step` (1, 2, …) and `max_steps` on every call: the step limit applies only when both are given.
+Each step is one MCP call, then `qctrl_get_job` until it finishes, then a results call. Between `qctrl_get_job` checks, pause about 10 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. Keep the number of steps small: put many circuits or parameter sets in each step (up to 300 per call), and agree `max_steps` with the user. Pass `step` (1, 2, …) and `max_steps` on every call: the step limit applies only when both are given.
 
 **Only step 1 validates its circuits.** Later steps must send the same circuit list as step 1 and change only `parameters`. When the chunks hold different circuits, validate every chunk with `qctrl_fire_opal_validate` (free) before step 1.
 

@@ -1,12 +1,12 @@
 ---
 name: result
-description: Check the status of a Fire Opal job and fetch, save and summarize its result once finished. Use when the user gives a Fire Opal job ID or asks whether a submitted job is done.
+description: Check the status of a Fire Opal job and fetch and summarize its result once finished, with a link to the full result. Use when the user gives a Fire Opal job ID or asks whether a submitted job is done.
 argument-hint: "<job_id>"
 ---
 
 # Fetch a Fire Opal result
 
-Arguments: `$ARGUMENTS` — the job ID. If none was given, call `qctrl_list_jobs` with `product` `fire-opal` and `limit` 5, use the most recent job, and say which one you picked.
+The user's arguments are the job ID. If none was given, call `qctrl_list_jobs` with `product` `fire-opal` and `limit` 5, use the most recent job, and say which one you picked.
 
 1. Call `qctrl_get_job` with the job ID.
 
@@ -21,17 +21,4 @@ Arguments: `$ARGUMENTS` — the job ID. If none was given, call `qctrl_list_jobs
    - Dynamics (`qctrl_fire_opal_get_dynamics_results`): a compact table of each observable over time.
    - Monte Carlo (`qctrl_fire_opal_get_monte_carlo_results`): estimate ± standard deviation and the iteration count.
 
-3. **Save the full result** when the user wants all the data, a plot or a file. Call `qctrl_get_results_link` and download the JSON right away, because the link expires soon:
-
-   Download only from the Q-CTRL server's results links, `https://mcp.q-ctrl.com/results/`. If the link starts with anything else, or contains a single quote (`'`), don't download it. Tell the user: "The results link is not on a Q-CTRL host, so I did not download it. Contact Q-CTRL at https://q-ctrl.com/contact." The command below also checks the host:
-
-   ```bash
-   url='<url>'
-   case "$url" in
-     https://mcp.q-ctrl.com/results/*) ;;
-     *) echo "Refused: the results link is not on a Q-CTRL host." >&2; exit 1 ;;
-   esac
-   mkdir -p fire-opal-results && curl --proto =https -sSf -o fire-opal-results/<job_id>.json "$url"
-   ```
-
-   Don't show the link as a lasting link. Say where the file was saved.
+3. **Full result.** When the user wants all the data, a plot or a file, call `qctrl_get_results_link`. Give the user the link, and say it expires soon, so they should download it now. Don't show it as a lasting link.

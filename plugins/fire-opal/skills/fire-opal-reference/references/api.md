@@ -20,12 +20,12 @@ Signatures below were taken from the installed `fire-opal` 12.4.0 package. If th
 ## 1. Authentication and credentials
 
 ```python
-fo.authenticate_qctrl_account(api_key: str | None = None) -> None
+fo.authenticate_qctrl_account() -> None                            # browser login
 fo.configure_organization(organization_slug: str) -> None          # only if the account has several orgs
 
-fo.credentials.make_credentials_for_ibm_cloud(token: str, instance: str)   # IBM Cloud API key + instance CRN
-fo.credentials.make_credentials_for_ionq(token: str)
-fo.credentials.make_credentials_for_braket(arn: str)                # IAM role with Braket permissions that trusts Q-CTRL's AWS account
+fo.credentials.make_credentials_for_ibm_cloud(...)   # arguments: token (IBM Cloud key), instance (CRN)
+fo.credentials.make_credentials_for_ionq(...)        # argument: token (IonQ key)
+fo.credentials.make_credentials_for_braket(arn: str)
 ```
 
 The credential helpers contact Q-CTRL to attach your organization ID, so authenticate first.

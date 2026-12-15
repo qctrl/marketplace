@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Quantum dynamics simulation with Fire Opal
 
-Request: `$ARGUMENTS`
+Request: the user's arguments
 
 Fire Opal's dynamics simulator builds, error-suppresses and runs the Trotterized circuits itself. The user describes physics, not circuits. Currently supported: the **1D Fermi-Hubbard model** with **Trotter** time evolution, on IBM Cloud credentials.
 
@@ -40,7 +40,7 @@ Keep circuits shallow: the number of Trotter steps drives circuit depth, so long
 
 1. Pick the backend with `qctrl_fire_opal_show_supported_devices`, unless the user named one. Suggest 2048 shots.
 2. State the configuration in one compact block: lattice, initial state, J/U/μ, dt × steps = total time, observables, shots, backend. Then ask the user to confirm and wait for a clear yes. Do not rely on the tool permission prompt: in some permission modes it does not appear. Then call `qctrl_fire_opal_simulate_dynamics`.
-3. Wait: call `qctrl_get_job` until `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, wait about 30 seconds, longer each time, with a background `sleep` command. Never call `qctrl_get_job` again straight away. If the job is still queued after a few checks, give the job ID and point to `/fire-opal:result <job_id>`.
+3. Wait: call `qctrl_get_job` until `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, pause about 30 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. If the job is still queued after a few checks, give the job ID and point to `/fire-opal:result <job_id>`.
 
 ## Report
 

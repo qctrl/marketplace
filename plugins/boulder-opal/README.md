@@ -30,11 +30,11 @@ Commands that submit a calculation (`simulate`, `optimize`, `closed-loop`) and `
 | `execute_graph` | `/boulder-opal:simulate` | `qctrl_boulder_opal_validate_graph`, `qctrl_boulder_opal_execute_graph` |
 | `run_optimization`, `run_stochastic_optimization`, `run_gradient_free_optimization` | `/boulder-opal:optimize` | `qctrl_boulder_opal_validate_graph`, `qctrl_boulder_opal_optimize_graph` |
 | `closed_loop.step` | `/boulder-opal:closed-loop` | `qctrl_boulder_opal_closed_loop_step` |
-| `cloud.get_result`, `BoulderOpalJob.get_status` | `/boulder-opal:result` | `qctrl_get_job`, `qctrl_boulder_opal_get_results` |
+| `cloud.get_job`, `BoulderOpalJob.get_status`, `BoulderOpalJob.get_result` | `/boulder-opal:result` | `qctrl_get_job`, `qctrl_boulder_opal_get_results` |
 | `cloud.show_activity_monitor` | `/boulder-opal:jobs` | `qctrl_list_jobs` |
 | `BoulderOpalJob.cancel` | `/boulder-opal:cancel` | `qctrl_boulder_opal_cancel_job` |
 | `cloud.show_machine_status`, `cloud.show_queue_status` | `/boulder-opal:status` | `qctrl_boulder_opal_get_compute_status` |
-| `cloud.authenticate`, `cloud.set_organization` | `/boulder-opal:setup` | `qctrl_whoami` |
+| `cloud.authenticate`, `cloud.set_organization` | `/boulder-opal:setup` | `qctrl_whoami`, `qctrl_boulder_opal_get_compute_status` |
 | `ions`, `superconducting`, `noise_reconstruction`, `closed_loop.optimize`, `cloud.request_machines` | None: Claude writes Python for your own environment | None |
 
 ## Set up
@@ -71,8 +71,8 @@ In `/mcp`, select `plugin:boulder-opal:qctrl` and sign in with your Q-CTRL accou
 
 ## Limits
 
-- The graph check finds wrong operation names, arguments and references. It does not check array shapes or the physics; Boulder Opal reports those when the job runs.
-- Results come as summaries. Small arrays are shown in full; a large array comes as its shape, statistics and the part you ask for. For every value, read the job in your own Python with `boulderopal.cloud.get_result`.
+- The graph check finds wrong operation names, arguments and references. It does not check array shapes or the physics: such a graph fails when the job runs, and the failed job may come back with no error text.
+- Results come as summaries. Small arrays are shown in full; a large array comes as its shape, statistics and the part you ask for. For every value, read the job in your own Python with `boulderopal.cloud.get_job(job_id).get_result()`.
 - A graph has at most 2000 operations, and one array at most 1,000,000 elements.
 - A closed loop is one tool call per step, with at most 500 steps, and you measure the costs yourself. To run a loop unattended, use `boulderopal.closed_loop.optimize` in your own Python.
 - No price is shown before a run. `/boulder-opal:status` shows the compute time left.
@@ -94,7 +94,7 @@ In `/mcp`, select `plugin:boulder-opal:qctrl` and sign in with your Q-CTRL accou
 
 - **Not signed in, or a tool call fails with an auth error:** run `/mcp`, select `plugin:boulder-opal:qctrl`, and sign in again.
 - **A job stays `PENDING`:** run `/boulder-opal:status` to see the machines and the queue.
-- **A job fails with a shape or operator error:** the graph is wrong. Ask Claude to fix it and run `/boulder-opal:simulate` or `/boulder-opal:optimize` again.
+- **A job fails:** when the error names a shape or an operator, the graph is wrong. Ask Claude to fix it and run `/boulder-opal:simulate` or `/boulder-opal:optimize` again. When no error text comes back, read the job in your own Python with `boulderopal.cloud.get_job`.
 - **A job is still running:** run `/boulder-opal:result <job_id>` again later.
 
 For anything else, contact Q-CTRL at https://q-ctrl.com/contact.

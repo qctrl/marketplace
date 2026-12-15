@@ -21,6 +21,7 @@ Then install a plugin from it:
 | Plugin | What it does |
 | --- | --- |
 | [`fire-opal`](./plugins/fire-opal) | Run Q-CTRL Fire Opal through the Q-CTRL MCP server: validate and run circuits, estimate expectation values, and run QAOA, dynamics and Monte Carlo workloads. |
+| [`boulder-opal`](./plugins/boulder-opal) | Use the Q-CTRL Boulder Opal toolkit through the Q-CTRL MCP server: simulate quantum systems, optimize robust control pulses, and tune hardware with closed-loop optimization. |
 
 ## Repository layout
 

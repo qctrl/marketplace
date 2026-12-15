@@ -24,7 +24,7 @@ Running a graph uses compute time from the user's Boulder Opal plan, and no pric
 
    Keep the `job_id`.
 
-4. **Wait for the result.** Call `qctrl_get_job` with `product` `boulder-opal` until the status is `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, pause about 10 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. A cloud machine can take a few minutes to start: after a few checks, tell the user the job is queued, give the job ID, and say `/boulder-opal:result <job_id>` will fetch it later.
+4. **Wait for the result.** Call `qctrl_get_job` with `product` `boulder-opal` until the status is `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, pause about 30 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. A cloud machine can take a few minutes to start: after a few checks, tell the user the job is queued, give the job ID, and say `/boulder-opal:result <job_id>` will fetch it later.
 
 5. **Summarize** on success. Call `qctrl_boulder_opal_get_results` with the `job_id`.
 
@@ -32,6 +32,6 @@ Running a graph uses compute time from the user's Boulder Opal plan, and no pric
    - Report what the user asked for in physical terms, for example the final-state populations or the infidelity, with units.
    - Never fill in values the result did not return.
 
-   On `FAILURE` or `REVOKED`, show the errors from `qctrl_get_job`. A shape or operator error means the graph is wrong: fix it and ask before you run again.
+   On `FAILURE` or `REVOKED`, show the errors from `qctrl_get_job`. A shape or operator error means the graph is wrong: fix it and ask before you run again. If no error text comes back, say that the job failed and that no error text is available. Do not guess the cause, and do not change the graph blind: check the array shapes against the graph input rules, and say that the user can read the error in their own Python with `boulderopal.cloud.get_job`.
 
-Offer to plot the result if it would help. For every value of a large array, the user reads the job in Python with `boulderopal.cloud.get_result`.
+Offer to plot the result if it would help; save a plot under `boulder-opal-results/`. For every value of a large array, the user reads the job in Python with `boulderopal.cloud.get_job(job_id).get_result()`.

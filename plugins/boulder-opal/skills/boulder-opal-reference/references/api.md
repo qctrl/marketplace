@@ -24,7 +24,7 @@ Signatures below were taken from the `boulder-opal` 7.0.0 source. If the user's 
 - `bo.cloud.request_machines(machine_count)` starts machines and waits until they are online.
 - `bo.cloud.shut_down_machines(force=False)`. With `force=True` it stops machines that are running jobs, for every member of the organization. Confirm with the user before writing that.
 - `bo.cloud.show_machine_status()`, `bo.cloud.show_queue_status(only_user_results=False)`, `bo.cloud.show_activity_monitor(limit=5, offset=0, status=None)` print tables.
-- `bo.cloud.group_requests()` is a context manager; calculations inside it are sent together and their results are filled in when it exits.
+- `bo.cloud.group_requests()` is deprecated. To run several calculations at once, submit each with `run_async=True`.
 
 ## 2. Graph basics
 
@@ -57,7 +57,7 @@ Common operations, by task (each has a page in the API reference):
 - Bandwidth limits: `filter_and_resample_pwc` with `sinc_convolution_kernel(cutoff_frequency)`
 - Large systems: `sparse_pwc_operator`, `constant_sparse_pwc_operator`, `sparse_pwc_sum`
 - Ions: `ions.ms_phases`, `ions.ms_displacements`, `ions.ms_infidelity`, `ions.ms_dephasing_robust_cost`, `ions.ms_phases_multitone`
-- Analytic pulses: `graph.signals.gaussian_pulse_pwc`, `cosine_pulse_pwc`, `hann_series_pwc`, and the `_stf` forms
+- Analytic pulses: `graph.signals.gaussian_pulse_pwc`, `cosine_pulse_pwc`, `hann_series_pwc`, `square_pulse_pwc`, `sech_pulse_pwc`, `linear_ramp_pwc`, `tanh_ramp_pwc`, `sinusoid_pwc`, and the smooth forms `gaussian_pulse_stf`, `hann_series_stf`, `sech_pulse_stf`, `linear_ramp_stf`, `tanh_ramp_stf`, `sinusoid_stf`. There is no `cosine_pulse_stf` or `square_pulse_stf`.
 
 Do not guess an operation name or argument. Search the reference with `qctrl_search_docs`.
 
@@ -232,8 +232,7 @@ job.get_status()     # PENDING, STARTED, SUCCESS, FAILURE, REVOKED, ...
 job.get_result()     # blocks until done
 job.cancel()
 
-bo.cloud.get_job(action_id) -> BoulderOpalJob
-bo.cloud.get_result(action_id) -> dict
+bo.cloud.get_job(action_id) -> BoulderOpalJob   # bo.cloud.get_result(action_id) is deprecated
 ```
 
-A job ID from the plugin's commands is the same action ID, so `bo.cloud.get_result` reads a job that a command started.
+A job ID from the plugin's commands is the same action ID, so `bo.cloud.get_job(job_id).get_result()` reads a job that a command started.

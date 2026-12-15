@@ -11,7 +11,7 @@ The user's arguments are the job ID, then optional output node names. If no job 
 1. Call `qctrl_get_job` with the job ID and `product` `boulder-opal`.
 
    - **Still queued or running**: give the status, and say the user can run `/boulder-opal:result <job_id>` again later. For a job that stays `PENDING`, `/boulder-opal:status` shows whether a machine is online. Check a few more times only if the user asks you to keep waiting.
-   - **FAILURE or REVOKED**: show the errors. A shape or operator error means the graph was wrong.
+   - **FAILURE or REVOKED**: show the errors. A shape or operator error means the graph was wrong. If no error text comes back, say so and do not guess the cause; the user can read the error in their own Python with `boulderopal.cloud.get_job`.
    - **SUCCESS**: go on.
 
 2. Call `qctrl_boulder_opal_get_results` with the job ID, and `node_names` when the user named outputs. Summarize by job type:
@@ -23,4 +23,4 @@ The user's arguments are the job ID, then optional output node names. If no job 
 
    If the result lists more outputs than it returned, name them and offer to read them.
 
-3. **Full result.** The tool returns summaries, not every value of a large array. When the user wants all the data or a file, they read the job in their own Python with `boulderopal.cloud.get_result`. Ion chain property and noise reconstruction jobs are read that way too.
+3. **Full result.** The tool returns summaries, not every value of a large array. When the user wants all the data or a file, they read the job in their own Python with `boulderopal.cloud.get_job(job_id).get_result()`. Ion chain property and noise reconstruction jobs are read that way too.

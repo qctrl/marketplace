@@ -15,7 +15,7 @@ To run calculations from Claude Code, prefer this plugin's commands. They run Bo
 | `/boulder-opal:simulate` | `execute_graph` |
 | `/boulder-opal:optimize` | `run_optimization`, `run_stochastic_optimization`, `run_gradient_free_optimization` |
 | `/boulder-opal:closed-loop` | `closed_loop.step` |
-| `/boulder-opal:result`, `/boulder-opal:jobs`, `/boulder-opal:cancel` | `cloud.get_result`, `cloud.show_activity_monitor`, `BoulderOpalJob.cancel` |
+| `/boulder-opal:result`, `/boulder-opal:jobs`, `/boulder-opal:cancel` | `cloud.get_job`, `cloud.show_activity_monitor`, `BoulderOpalJob.cancel` |
 | `/boulder-opal:status` | `cloud.show_machine_status`, `cloud.show_queue_status` |
 
 The commands take a graph as a JSON list of operations. [references/graph-input.md](references/graph-input.md) says how to write one from Python `Graph` code.
@@ -53,8 +53,8 @@ To sign in, follow the set-up guide in the [Boulder Opal docs](https://docs.q-ct
 | Transmons and cavities | `bo.superconducting.simulate`, `optimize` |
 | Noise spectrum from measurements | `bo.noise_reconstruction.reconstruct` |
 
-**Jobs.** `execute_graph`, `run_optimization` and `run_stochastic_optimization` take `run_async=True` and then return a `BoulderOpalJob` straight away, with `.action_id`, `.get_status()`, `.get_result()` (blocks until done) and `.cancel()`. Fetch a job later with `bo.cloud.get_job(action_id)` or `bo.cloud.get_result(action_id)`.
+**Jobs.** `execute_graph`, `run_optimization` and `run_stochastic_optimization` take `run_async=True` and then return a `BoulderOpalJob` straight away, with `.action_id`, `.get_status()`, `.get_result()` (blocks until done) and `.cancel()`. Fetch a job later with `bo.cloud.get_job(action_id)`. `bo.cloud.get_result` is deprecated.
 
 **Results** are dicts. `execute_graph` returns `{"output": {name: {...}}, "metadata": ...}`. Optimizations add `"cost"`, and `"cost_history"` when `cost_history_scope` is not `NONE`. A tensor output is `{"value": array}`; a piecewise-constant output has `"durations"` and `"values"`.
 
-**Compute.** Each calculation runs on a cloud machine that starts on demand and takes a few minutes. `bo.cloud.request_machines(machine_count)` starts machines ahead of a batch. `bo.cloud.group_requests()` is a context manager that sends several calculations in one request.
+**Compute.** Each calculation runs on a cloud machine that starts on demand and takes a few minutes. `bo.cloud.request_machines(machine_count)` starts machines ahead of a batch. To run several calculations at once, submit each with `run_async=True`; `bo.cloud.group_requests()` is deprecated.

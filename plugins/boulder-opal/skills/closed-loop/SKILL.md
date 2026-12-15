@@ -33,16 +33,17 @@ Each step uses compute time from the user's Boulder Opal plan, and no price is s
 
 2. **Step 1.** Call `qctrl_boulder_opal_closed_loop_step` with `optimizer`, `step` 1 and `max_steps`. Pass `results` when the user already has measurements; leave it out to get initial test points, where the optimizer allows it.
 
-3. **Each later step.**
+3. **After every call of the tool**, step 1 included: if the result has no test points yet, the step is still running because a machine is starting. Call `qctrl_get_job` with `product` `boulder-opal` until the status is `SUCCESS`, `FAILURE` or `REVOKED`, pausing about 30 seconds in the background between checks. On `SUCCESS`, read the test points with `qctrl_boulder_opal_get_results`. On `FAILURE` or `REVOKED`, show any errors, stop the loop and tell the user; the last finished step's job ID still continues the loop.
+
+4. **Each later step.**
 
    1. Show the test points as a table, one row per point, in order. Ask the user to measure the cost at each one. If the user has a script or instrument they run themselves, they paste the costs back.
    2. Call the tool with `previous_job_id` (the `job_id` of the step before), `results` (`parameters` exactly as returned, `costs` in the same order, and `cost_uncertainties` when the user has them), and `step` and `max_steps`. Do not pass `optimizer` again.
-   3. If the result has no test points yet, the step is still running because a machine is starting. Call `qctrl_get_job` with `product` `boulder-opal` until `SUCCESS`, pausing about 10 seconds in the background between checks, then read the test points with `qctrl_boulder_opal_get_results`.
 
-4. Keep the history (step, job ID, parameters, costs) in `boulder-opal-results/` as JSON as you go, so a break in the conversation keeps the finished steps.
+5. Keep the history (step, job ID, parameters, costs) in `boulder-opal-results/` as JSON as you go, so a break in the conversation keeps the finished steps.
 
-5. **Stop** when the cost is good enough, `max_steps` is reached (the tool then refuses with `step-limit-reached`; don't raise `max_steps` without the user), or the user says stop. Nothing needs releasing.
+6. **Stop** when the cost is good enough, `max_steps` is reached (the tool then refuses with `step-limit-reached`; don't raise `max_steps` without the user), or the user says stop. Nothing needs releasing.
 
-6. **Report** the best parameters and their cost, the number of steps, and the cost per step. Offer a plot of cost against step.
+7. **Report** the best parameters and their cost, the number of steps, and the cost per step. Offer a plot of cost against step, saved under `boulder-opal-results/`.
 
 To run the loop unattended from the user's own code, with a Python cost function, the user calls `boulderopal.closed_loop.optimize`; the `boulder-opal-reference` skill covers it.

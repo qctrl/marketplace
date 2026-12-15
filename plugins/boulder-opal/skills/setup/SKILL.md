@@ -17,7 +17,7 @@ The plugin runs Boulder Opal through the Q-CTRL MCP server (`qctrl`). Nothing is
 2. **Check Boulder Opal access.** Call `qctrl_boulder_opal_get_compute_status`, with `organization` when the user has several. It uses no compute time.
 
    - If it fails because the organization has no Boulder Opal access, say so and point the user to <https://q-ctrl.com/contact>.
-   - Otherwise report the compute time left, the machines online or starting, and the jobs queued and running.
+   - Otherwise report the compute time left. `/boulder-opal:status` shows the machines and the queue.
 
 3. Report a short checklist: signed in, organization with Boulder Opal access, compute time left.
 

@@ -7,7 +7,7 @@ description: Sign in to the Q-CTRL MCP server, check the user's Q-CTRL organizat
 
 Get the user from zero to a working Fire Opal connection.
 
-The plugin runs Fire Opal through the Q-CTRL MCP server (`qctrl`). Nothing is installed locally, and no API keys are kept on the user's computer.
+The plugin runs Fire Opal through the Q-CTRL MCP server (`qctrl`). The plugin adds no local software, and no API keys are kept on the user's computer.
 
 1. **Sign in.** Call `qctrl_whoami`.
 

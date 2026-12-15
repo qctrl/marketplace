@@ -2,7 +2,7 @@
 
 Run quantum circuits on real hardware with [Q-CTRL Fire Opal](https://q-ctrl.com/fire-opal)'s automated error suppression, directly from Claude Code.
 
-The plugin runs Fire Opal through the Q-CTRL MCP server. You sign in with your Q-CTRL account, and your hardware credentials are saved on the server. Nothing is installed on your computer, and no API keys are kept there.
+The plugin runs Fire Opal through the Q-CTRL MCP server. You sign in with your Q-CTRL account, and your hardware credentials are saved on the server. The plugin adds no software to your computer, and no API keys are kept there.
 
 ## Commands
 
@@ -20,13 +20,13 @@ The plugin runs Fire Opal through the Q-CTRL MCP server. You sign in with your Q
 | `/fire-opal:result <job_id>` | Fetches and summarizes a job's result, and gives a link to the full result on request | No |
 | `/fire-opal:jobs [limit] [status]` | Lists recent jobs | No |
 
-`<circuits>` can be `.qasm` files, a directory of them, or a Python file that defines Qiskit `QuantumCircuit` objects at module level. Claude exports a Python file to QASM with your own Python, so Qiskit must be installed there.
+`<circuits>` can be `.qasm` files, a directory of them, or a Python file that defines Qiskit `QuantumCircuit` objects at module level. Claude exports a Python file to QASM with your own Python, so that Python must have Qiskit.
 
 If you give `/fire-opal:validate` no circuits, Claude looks in your working directory for `.qasm` files or a Python file that defines Qiskit circuits. When there is only one choice, Claude can pick a Python file and run it by itself, without asking first. Claude says which file it runs. To control what runs, always name the circuit file.
 
 On IBM backends, the submitting commands except `dynamics` also accept run options: job tags for the IBM dashboard, an existing Runtime session ID, or reduced-approximation compilation. Ask for them in plain language, e.g. "tag these jobs `calibration-oct`".
 
-The plugin also includes a background reference skill covering the whole `fireopal` API: every function, type and run option. Claude uses it when you ask it to write or debug your own Fire Opal code, which runs in your own Python environment.
+The plugin also includes a background reference skill covering the main points of the `fireopal` API, with links to the full API docs. Claude uses it when you ask it to write or debug your own Fire Opal code, which runs in your own Python environment.
 
 Commands that submit jobs (`run`, `expectation`, `iterate`, `qaoa`, `dynamics`, `monte-carlo`) run only when you type them, and Claude asks for your yes in the chat before anything is sent to hardware. No tools are pre-approved, so in permission modes that prompt, Claude Code asks you to approve each tool call, including validation, status checks and result retrieval.
 
@@ -105,7 +105,7 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
   - A `.py` circuit file is exported to `fire-opal-results/circuits/`.
   - `/fire-opal:qaoa` can save the problem to `fire-opal-results/problems/` so you can use it again.
 
-  Plots are saved only when you ask. Full job results come as a short-lived download link from `/fire-opal:result`. Use `/fire-opal:jobs` to see past jobs.
+  Plots are saved only when you ask. Full job results come as a short-lived link from `/fire-opal:result`. Use `/fire-opal:jobs` to see past jobs.
 - **`/fire-opal:result` takes no wait time.** It checks the job once. Ask Claude to keep checking if you want it to wait.
 - **Variational loops have no local script.** Claude is the optimizer and calls one tool per step, with at most 500 steps. To run your own optimizer in Python, use the `fireopal` Python package directly.
 

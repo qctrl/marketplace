@@ -21,4 +21,4 @@ The user's arguments are the job ID. If none was given, call `qctrl_list_jobs` w
    - Dynamics (`qctrl_fire_opal_get_dynamics_results`): a compact table of each observable over time.
    - Monte Carlo (`qctrl_fire_opal_get_monte_carlo_results`): estimate ± standard deviation and the iteration count.
 
-3. **Full result.** When the user wants all the data, a plot or a file, call `qctrl_get_results_link`. Give the user the link, and say it expires soon, so they should download it now. Don't show it as a lasting link.
+3. **Full result.** When the user wants all the data, a plot or a file, call `qctrl_get_results_link`. Give the user the link, and say it expires soon, so they should use it now. Don't show it as a lasting link.

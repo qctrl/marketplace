@@ -17,7 +17,7 @@ The plugin runs Fire Opal through the Q-CTRL MCP server. You sign in with your Q
 | `/fire-opal:qaoa <problem> [backend]` | Solves Max-Cut / Max-k-Cut / polynomial / Ising problems with the managed QAOA solver | Yes |
 | `/fire-opal:dynamics <initial state> …` | Simulates 1D Fermi-Hubbard time evolution and tracks site occupations or custom observables | Yes |
 | `/fire-opal:monte-carlo <problem>` | Quantum Monte Carlo integration: option price or delta, fixed income, credit risk, or a custom preparation circuit | Yes |
-| `/fire-opal:result <job_id>` | Fetches and summarizes a job's result, and saves the full result on request | No |
+| `/fire-opal:result <job_id>` | Fetches and summarizes a job's result, and gives a link to the full result on request | No |
 | `/fire-opal:jobs [limit] [status]` | Lists recent jobs | No |
 
 `<circuits>` can be `.qasm` files, a directory of them, or a Python file that defines Qiskit `QuantumCircuit` objects at module level. Claude exports a Python file to QASM with your own Python, so Qiskit must be installed there.
@@ -55,24 +55,11 @@ Commands that submit jobs (`run`, `expectation`, `iterate`, `qaoa`, `dynamics`, 
 | `authenticate_qctrl_account`, `configure_organization`, credentials helpers | `/fire-opal:setup` | `qctrl_whoami`, `qctrl_add_credential`, `qctrl_list_credentials`, `qctrl_remove_credentials` |
 | `run_options.IbmRunOptions` | Submitting commands except `dynamics` | `run_options` |
 
-Claude saves files to `fire-opal-results/` in your project: exported circuits and sweep results as it goes, and full job results (`<job_id>.json`) when you ask.
+Claude saves files to `fire-opal-results/` in your project: exported circuits and sweep results as it goes, and plots when you ask.
 
-## Install
+## Set up
 
-Add the Q-CTRL marketplace and install the plugin:
-
-```text
-/plugin marketplace add qctrl/marketplace
-/plugin install fire-opal@qctrl
-```
-
-To develop the plugin, load it directly from the root of the [marketplace](https://github.com/qctrl/marketplace) repository:
-
-```bash
-claude --plugin-dir plugins/fire-opal
-```
-
-Then, in the Claude Code session, sign in and set up:
+After you add the plugin, sign in and set up:
 
 ```text
 /mcp
@@ -88,9 +75,8 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 
 **Runs on your computer.**
 
-- `python3` with your own Qiskit, only for a `.py` circuit file. This runs that file, so it runs your code. Usually you give the file. If you run `/fire-opal:validate` with no circuits, Claude can choose a `.py` file in your working directory and run it by itself. Claude says which file it runs. `.qasm` files need nothing local.
-- `sleep`, in the background, to wait between job status checks.
-- `curl`, only when you ask to save a full result. It downloads the result JSON from a short-lived download link that the Q-CTRL server gives. Claude downloads only from the Q-CTRL server's results links (`https://mcp.q-ctrl.com/results/`) and refuses any other address.
+- Python with your own Qiskit, only for a `.py` circuit file. This runs that file, so it runs your code. Usually you give the file. If you run `/fire-opal:validate` with no circuits, Claude can choose a `.py` file in your working directory and run it by itself. Claude says which file it runs. `.qasm` files need nothing local.
+- A short background pause between job status checks.
 - Optional numpy or scipy calculations, only when you agree: classical comparisons, and parameter updates in variational loops.
 
 **Writes.** Files go only to `fire-opal-results/` in your project, and only when a command or you ask for them. Some commands save as they go: see "Results are saved on request or can be set to save as you go" in Notes.
@@ -99,7 +85,7 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 
 ## How it works
 
-- `.mcp.json` adds the Q-CTRL MCP server (`qctrl`) with the public OAuth client `mcp-login`. Claude Code signs you in with your Q-CTRL account and keeps the token. It points at the production server (`https://mcp.q-ctrl.com/mcp`).
+- The plugin adds the Q-CTRL MCP server (`qctrl`) with the public OAuth client `mcp-login`. Claude Code signs you in with your Q-CTRL account. It points at the production server (`https://mcp.q-ctrl.com/mcp`).
 - Each skill tells Claude which MCP tools to call and how to explain the results. No tools are pre-approved, so Claude Code asks before each MCP tool call unless you allow it.
 - Hardware credentials are saved on the server through a secure Q-CTRL page (`qctrl_add_credential`), never in the chat.
 - Tools that submit a job return a job ID straight away. Claude checks `qctrl_get_job` until it finishes, then calls the results tool it names.
@@ -111,7 +97,7 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
 
 ## Notes
 
-- **No local setup.** `/fire-opal:setup` installs no Python packages, and there is no `/plugin configure`. You sign in with your Q-CTRL account, and hardware credentials are saved on the server.
+- **No local setup.** `/fire-opal:setup` needs no Python packages and no local settings. You sign in with your Q-CTRL account, and hardware credentials are saved on the server.
 - **IonQ runs QAOA only.** The MCP server supports IonQ for `qaoa`. Use IBM Cloud or Amazon Braket for the other commands.
 - **No default provider, backend or shot count.** Claude asks for the backend, or lists your devices, and suggests 2048 shots.
 - **Results are saved on request or can be set to save as you go.** Some files are saved as you go, without asking:
@@ -119,9 +105,9 @@ In `/mcp`, select `plugin:fire-opal:qctrl` and sign in with your Q-CTRL account 
   - A `.py` circuit file is exported to `fire-opal-results/circuits/`.
   - `/fire-opal:qaoa` can save the problem to `fire-opal-results/problems/` so you can use it again.
 
-  Full job results and plots are saved only when you ask. There is no automatic `fire-opal-results/<id>.json` for each job and no `jobs.jsonl` log. Use `/fire-opal:jobs` to see past jobs.
+  Plots are saved only when you ask. Full job results come as a short-lived download link from `/fire-opal:result`. Use `/fire-opal:jobs` to see past jobs.
 - **`/fire-opal:result` takes no wait time.** It checks the job once. Ask Claude to keep checking if you want it to wait.
-- **Variational loops have no local script.** Claude is the optimizer and calls one tool per step, with at most 500 steps. To run your own optimizer in Python, install the `fire-opal` Python package in your environment and use the `fireopal` package directly.
+- **Variational loops have no local script.** Claude is the optimizer and calls one tool per step, with at most 500 steps. To run your own optimizer in Python, use the `fireopal` Python package directly.
 
 ## Requirements
 

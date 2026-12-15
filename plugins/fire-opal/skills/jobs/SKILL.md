@@ -6,7 +6,7 @@ argument-hint: "[limit] [SUCCESS|FAILURE|REVOKED|PENDING|RECEIVED|RETRY|STARTED]
 
 # Fire Opal job history
 
-Arguments: `$ARGUMENTS` — an optional number of jobs to show (default 10) and an optional status filter.
+The user's arguments are an optional number of jobs to show (default 10) and an optional status filter.
 
 Call `qctrl_list_jobs` with `product` `fire-opal`, `limit`, and `status` when given. If `has_more` is true and the user wants more, call it again with `offset` set to `next_offset`.
 

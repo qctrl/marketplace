@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Solve an optimization problem with Fire Opal QAOA
 
-Problem: `$ARGUMENTS`
+Problem: the user's arguments
 
 Fire Opal's QAOA solver runs the whole hybrid loop (circuit construction, error suppression, execution, classical optimization) server-side on IBM Cloud or IonQ hardware. `qctrl_fire_opal_solve_qaoa` takes one `problem`, by `kind`:
 
@@ -24,6 +24,6 @@ Steps:
 
 3. **Submit.** State the problem size (nodes and edges, or variables) and backend first. Then ask the user to confirm and wait for a clear yes. Do not rely on the tool permission prompt: in some permission modes it does not appear. Then call `qctrl_fire_opal_solve_qaoa`. On IBM, pass `run_options` (`job_tags`, `session_id`, `reduce_approximation`) when the user asks.
 
-4. **Wait.** QAOA runs many iterations and usually takes longer than a single execution. Call `qctrl_get_job` until `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, wait about 30 seconds, longer each time, with a background `sleep` command. Never call `qctrl_get_job` again straight away. If it's still running after a few checks, give the job ID and point to `/fire-opal:result <job_id>`.
+4. **Wait.** QAOA runs many iterations and usually takes longer than a single execution. Call `qctrl_get_job` until `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, pause about 30 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. If it's still running after a few checks, give the job ID and point to `/fire-opal:result <job_id>`.
 
 5. **Interpret.** Call `qctrl_fire_opal_get_qaoa_results`. Report the solution bitstring and its cost, translated back into the user's terms using `variables_to_bitstring_index_map` (for Max-Cut: which nodes fall on each side and how many edges are cut). Include the iteration count and the top of the final distribution. For small problems (≲ 20 variables), offer to brute-force the classical optimum to compare.

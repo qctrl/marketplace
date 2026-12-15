@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Run circuits with Fire Opal
 
-Arguments: `$ARGUMENTS` — circuit source, then optional backend name, then optional shot count. If no circuit source was given, ask for one. If no backend was given, call `qctrl_fire_opal_show_supported_devices` and ask. If no shot count was given, suggest 2048.
+The user's arguments are circuit source, then optional backend name, then optional shot count. If no circuit source was given, ask for one. If no backend was given, call `qctrl_fire_opal_show_supported_devices` and ask. If no shot count was given, suggest 2048.
 
 Submitting uses the user's hardware-provider time and Fire Opal usage. Never submit without the user's clear yes in the chat.
 
@@ -23,7 +23,7 @@ Submitting uses the user's hardware-provider time and Fire Opal usage. Never sub
 
    Keep the `job_id`.
 
-4. **Wait for the result.** Call `qctrl_get_job` until the status is `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, wait about 10 seconds, longer each time, with a background `sleep` command. Never call `qctrl_get_job` again straight away. Hardware queues can take minutes to hours: after a few checks, tell the user the job is queued, give the job ID, and say `/fire-opal:result <job_id>` will fetch it later.
+4. **Wait for the result.** Call `qctrl_get_job` until the status is `SUCCESS`, `FAILURE` or `REVOKED`. Between checks, pause about 10 seconds in the background, longer each time. Never call `qctrl_get_job` again straight away. Hardware queues can take minutes to hours: after a few checks, tell the user the job is queued, give the job ID, and say `/fire-opal:result <job_id>` will fetch it later.
 
 5. **Summarize** on success. Call `qctrl_fire_opal_get_circuit_results` once per circuit (`circuit_id` 0 to the number of circuits minus 1):
 
@@ -33,4 +33,4 @@ Submitting uses the user's hardware-provider time and Fire Opal usage. Never sub
 
    On `FAILURE` or `REVOKED`, show the errors from `qctrl_get_job`.
 
-Offer to plot the distribution if it would help. For the full data, `/fire-opal:result <job_id>` saves the results file.
+Offer to plot the distribution if it would help. For the full data, `/fire-opal:result <job_id>` gives a short-lived download link.

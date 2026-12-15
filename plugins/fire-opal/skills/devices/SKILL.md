@@ -6,7 +6,7 @@ argument-hint: "[credential name]"
 
 # List Fire Opal devices
 
-Credential requested: `$ARGUMENTS` (blank means the user's only credential, or ask).
+Credential requested: the user's arguments (blank means the user's only credential, or ask).
 
 1. If the user has more than one credential and did not name one, call `qctrl_list_credentials` and ask which to use. IonQ credentials cannot list devices: through this server, IonQ runs only the QAOA solver.
 2. Call `qctrl_fire_opal_show_supported_devices`, with `credential_name` when you have one.

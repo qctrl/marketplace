@@ -6,9 +6,9 @@ user-invocable: false
 
 # Fire Opal Python API reference
 
-Package: `pip install fire-opal` → `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: <https://docs.q-ctrl.com/fire-opal> · API: <https://docs.q-ctrl.com/references/fire-opal/fireopal>
+Package: `fire-opal` (Python), used as `import fireopal as fo`. Requires an active Fire Opal subscription. Docs: <https://docs.q-ctrl.com/fire-opal> · API: <https://docs.q-ctrl.com/references/fire-opal/fireopal>
 
-To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal through the Q-CTRL MCP server, so the user needs no local package or API key:
+To run jobs from Claude Code, prefer this plugin's commands. They run Fire Opal through the Q-CTRL MCP server, so the user needs no local package:
 
 | Command | Wraps |
 | --- | --- |
@@ -27,15 +27,7 @@ For full signatures, parameter meanings, return formats and worked examples of e
 
 ## Essentials
 
-```python
-import fireopal as fo
-fo.authenticate_qctrl_account(api_key="YOUR_API_KEY")     # locally, a browser login also works
-creds = fo.credentials.make_credentials_for_ibm_cloud(token="YOUR_IBM_CLOUD_API_KEY",
-                                                     instance="YOUR_IBM_CLOUD_CRN")
-backends = fo.show_supported_devices(credentials=creds)["supported_devices"]
-```
-
-The values above are placeholders. Ask the user to set their keys as environment variables or use the browser login. Never put real keys in the file. User code runs in the user's own Python environment, with `fire-opal` installed there; this plugin installs nothing and keeps no keys locally.
+To sign in and build provider credentials, follow the Fire Opal docs, [How to set up and install Fire Opal](https://docs.q-ctrl.com/fire-opal/discover/start-using/how-to-set-up-and-install-fire-opal). [references/api.md](references/api.md) section 1 names the functions. The user fills in their own values. Never write keys into code. User code runs in the user's own Python environment, with `fire-opal` installed there; this plugin installs nothing and keeps no keys locally.
 
 **Job objects.** Every job function except `validate` returns a `FireOpalJob` immediately. It has:
 

@@ -16,6 +16,13 @@
       "description": "Run Q-CTRL Fire Opal from Claude Code through the Q-CTRL MCP server: validate and execute circuits with automated error suppression, estimate expectation values, and run QAOA, dynamics and quantum Monte Carlo workloads. Sign in with your Q-CTRL account, with nothing installed locally.",
       "homepage": "https://docs.q-ctrl.com/fire-opal",
       "category": "quantum-computing"
+    },
+    {
+      "name": "boulder-opal",
+      "source": "./plugins/boulder-opal",
+      "description": "Use the Q-CTRL Boulder Opal toolkit from Claude Code through the Q-CTRL MCP server: simulate quantum systems, optimize robust control pulses, and tune hardware with closed-loop optimization. Sign in with your Q-CTRL account, with nothing installed locally.",
+      "homepage": "https://docs.q-ctrl.com/boulder-opal",
+      "category": "quantum-computing"
     }
   ]
 }

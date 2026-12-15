@@ -1,0 +1,14 @@
+{
+  "name": "boulder-opal",
+  "version": "0.1.0",
+  "displayName": "Boulder Opal",
+  "description": "Use the Q-CTRL Boulder Opal toolkit from Claude Code through the Q-CTRL MCP server: simulate quantum systems, design robust control pulses with gradient, stochastic and gradient-free optimization, tune hardware with closed-loop optimization, and read job results, via /boulder-opal:* slash commands. Includes a reference for writing boulderopal Python code.",
+  "author": {
+    "name": "Q-CTRL",
+    "url": "https://q-ctrl.com"
+  },
+  "homepage": "https://docs.q-ctrl.com/boulder-opal",
+  "privacyPolicyUrl": "https://q-ctrl.com/privacy",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["quantum", "quantum-computing", "quantum-control", "optimal-control", "pulse-optimization", "simulation", "q-ctrl", "boulder-opal", "trapped-ions", "superconducting-qubits", "mcp"]
+}

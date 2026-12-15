@@ -27,13 +27,7 @@ For full signatures, parameter meanings, return formats and worked examples of e
 
 ## Essentials
 
-```python
-import fireopal as fo
-fo.authenticate_qctrl_account()  # browser login
-backends = fo.show_supported_devices(credentials=creds)["supported_devices"]
-```
-
-`creds` comes from a `fo.credentials.make_credentials_for_*` helper (see [references/api.md](references/api.md)). The user fills in their own values. Never write keys into code. User code runs in the user's own Python environment, with `fire-opal` installed there; this plugin installs nothing and keeps no keys locally.
+To sign in and build provider credentials, follow the Fire Opal docs, [How to set up and install Fire Opal](https://docs.q-ctrl.com/fire-opal/discover/start-using/how-to-set-up-and-install-fire-opal). [references/api.md](references/api.md) section 1 names the functions. The user fills in their own values. Never write keys into code. User code runs in the user's own Python environment, with `fire-opal` installed there; this plugin installs nothing and keeps no keys locally.
 
 **Job objects.** Every job function except `validate` returns a `FireOpalJob` immediately. It has:
 
